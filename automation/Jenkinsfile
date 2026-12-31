@@ -10,6 +10,7 @@ pipeline {
                 echo 'Hello Mahesh!'
                 echo 'Welcome to Jenkins CI/CD'
                 sh '''
+                  rm -rf Jenkins101
                   git clone https://github.com/CoderMayou/Jenkins101.git -b main
                   cd Jenkins101
                 '''
