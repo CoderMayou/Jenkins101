@@ -31,7 +31,12 @@ pipeline {
               '''
             }
         }
-
+        stage('Archive') {
+            steps {
+                echo 'Archiving artifacts...'
+                archiveArtifacts artifacts: '**/helloworld.py', fingerprint: false
+            }
+        }
         stage('Complete') {
             steps {
                 echo 'Pipeline executed successfully!'
