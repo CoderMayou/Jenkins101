@@ -1,0 +1,38 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps {
+                echo 'Hello Mahesh!'
+                echo 'Welcome to Jenkins CI/CD'
+                sh '''
+                  git clone https://github.com/CoderMayou/Jenkins101.git -b main
+                  cd Jenkins101
+                '''
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building application...'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing application...'
+              sh '''
+              python3 helloworld.py
+              '''
+            }
+        }
+
+        stage('Complete') {
+            steps {
+                echo 'Pipeline executed successfully!'
+            }
+        }
+    }
+}
